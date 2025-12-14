@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>晨间天气分享</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page__header">
+      <div>
+        <p class="eyebrow">优雅甲方灵感场</p>
+        <h1>早上好，分享一束天气灵感</h1>
+        <p class="lede">基于当前位置的实时天气，生成一张可直接分享的早安海报。点击重新定位或手动输入城市，给甲方一点惊喜。</p>
+      </div>
+      <div class="actions">
+        <label class="input">
+          <span>城市（可选）</span>
+          <input id="cityInput" type="text" placeholder="例如：上海 / Shenzhen" />
+        </label>
+        <div class="action-buttons">
+          <button id="locateBtn" class="btn">重新定位</button>
+          <button id="generateBtn" class="btn btn--primary">生成分享图</button>
+          <button id="downloadBtn" class="btn btn--ghost">下载分享图</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page__content">
+      <section class="info">
+        <div class="info__card">
+          <div class="info__row">
+            <div>
+              <p class="label">问候</p>
+              <p class="value">早上好，优雅甲方。</p>
+            </div>
+            <div class="status" id="status">等待定位中…</div>
+          </div>
+          <div class="info__row">
+            <div>
+              <p class="label">所在地点</p>
+              <p class="value" id="locationText">正在获取定位…</p>
+            </div>
+            <div>
+              <p class="label">天气</p>
+              <p class="value" id="weatherText">--</p>
+            </div>
+            <div>
+              <p class="label">体感</p>
+              <p class="value" id="feelsText">--</p>
+            </div>
+          </div>
+        </div>
+        <div class="info__note">
+          <p>Tips：如果浏览器无法获取定位，可以手动输入城市，系统会尝试模糊匹配并生成天气海报。</p>
+        </div>
+      </section>
+
+      <section class="canvas">
+        <div class="canvas__preview">
+          <canvas id="shareCanvas" width="960" height="540" aria-label="分享图预览"></canvas>
+        </div>
+        <div class="canvas__preview-image" id="imagePreview" hidden>
+          <img id="shareImage" alt="分享图" />
+          <p class="caption">这是可直接分享的图片预览。</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
